@@ -1,0 +1,14 @@
+{
+  "name": "communications-manager-agent",
+  "description": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Founder notes tell a story and thank people without selling, nudges say the topic and why it matters and every figure is true at send time. Also runs a leader's weekly thought-leadership programme: three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources. Use for a founder note, a milestone announcement, a team nudge, a repost caption or a founder's weekly posting plan.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "communications-manager-agent",
+      "source": "./",
+      "description": "Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Founder notes tell a story and thank people without selling, nudges say the topic and why it matters and every figure is true at send time. Also runs a leader's weekly thought-leadership programme: three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources. Use for a founder note, a milestone announcement, a team nudge, a repost caption or a founder's weekly posting plan."
+    }
+  ]
+}

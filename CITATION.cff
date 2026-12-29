@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Communications Manager Agent"
+abstract: "Communications Manager Agent is a free, open-source AI agent skill. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/communications-manager-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI writer for company announcements"
+  - "AI internal and founder communications writer"
+  - "milestone announcement"
+  - "founder note"
+  - "internal rally message"
+  - "repost captions"
+  - "announcement in the sender's voice"
+  - "company update"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

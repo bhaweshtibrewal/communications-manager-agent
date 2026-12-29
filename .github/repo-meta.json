@@ -1,0 +1,27 @@
+{
+  "description": "Communications Manager Agent: AI writer for company announcements, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "communications",
+    "internal-comms",
+    "announcements",
+    "founder-notes",
+    "corporate-communications",
+    "pr",
+    "copywriting",
+    "marketing",
+    "social-media",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}
