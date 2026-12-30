@@ -13,7 +13,7 @@ the onboarding team, who cut set-up from two weeks to three days.
 | Figure | Source | Status |
 |---|---|---|
 | 500 clinics live | billing count, read on send day | true |
-| set-up in three days | onboarding log, last 30 clinics, median | true |
+| set-up from two weeks to three days | onboarding log, first 30 and last 30 clinics, medians | true |
 | "the clinics love it" | no source | cut |
 
 What the milestone does not mean: it is not 500 paying customers on annual plans. Many are monthly. The note does not
