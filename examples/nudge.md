@@ -1,0 +1,1 @@
+Please read the new strategy update when you get a moment, it is really important and we would love for everyone to be aligned on the direction, the goals, the targets, the timeline and the ways of working that we have all been discussing over the last few weeks, so do take some time today to go through it and share any thoughts you have.

@@ -1,25 +1,102 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Communications Manager Agent: Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Communications Manager Agent: Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Communications Manager Agent: AI writer for company announcements
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/communications-manager-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/communications-manager-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/communications-manager-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/communications-manager-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/communications-manager-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/communications-manager-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/communications-manager-agent/SKILL.md)
+<h3>Milestone notes that sound like you and thank people instead of selling to them.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of note_lint.py: six flags on a note that sells, then none on the note that tells the story." width="100%"></picture></p>
 
 </div>
 
 **Communications Manager Agent** is a free, open-source AI agent skill. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Every figure has a source</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Every figure has a source: quoted from the worked example" width="470">
+
+A claim nobody can back up is cut before the note goes out.
+
+<br clear="all">
+
+<h3>Says what the milestone does not mean</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Says what the milestone does not mean: quoted from the worked example" width="470">
+
+It writes down what a number could wrongly suggest, so the note never implies it.
+
+<br clear="all">
+
+<h3>A nudge stays short</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A nudge stays short: a captured run" width="470">
+
+A team nudge is the topic and why it matters. Anything longer is flagged with the word count.
+
+<br clear="all">
+
+<h3>No overclaim in the caption</h3>
+
+<img align="right" src="assets/row-4.svg" alt="No overclaim in the caption: a captured run" width="470">
+
+It names the word that promises too much, so the leader does not have to walk it back.
+
+<br clear="all">
+
+<h3>A week of posts that do not repeat</h3>
+
+<img align="right" src="assets/row-5.svg" alt="A week of posts that do not repeat: quoted from the worked example" width="470">
+
+It checks the whole week together for openers and phrases used twice.
+
+<br clear="all">
+
+**What it won't do:** investor updates with financials (use the [Investor Relations Agent](https://github.com/bhaweshtibrewal/investor-relations-agent)) or campaigns and offers (use the [Product Marketing Manager Agent](https://github.com/bhaweshtibrewal/product-marketing-manager-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+1. Asks for the genre, sender, audience, channel and the facts with their sources.
+2. Checks each figure and holds anything not yet true.
+3. Picks a shape: founder note, short announcement, internal nudge or repost caption.
+4. Drafts in the sender's voice with the right credit line.
+5. Lints the draft (`scripts/note_lint.py`) for sales links, overclaim words, banned punctuation and length.
+6. **Weekly leader programme.** Three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources before the posting kit.
+7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/communications-manager-agent.md`, detects what
+   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+The script uses only the Python standard library. It drafts and never sends. Run the tests with `python3 tests/run_all.py`.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/communications-manager-agent
+cd communications-manager-agent/examples
+python3 ../skills/communications-manager-agent/scripts/note_lint.py before/note.md --genre founder
+python3 ../skills/communications-manager-agent/scripts/note_lint.py after/note.md --genre founder
+python3 ../skills/communications-manager-agent/scripts/note_lint.py nudge.md --genre nudge
+python3 ../skills/communications-manager-agent/scripts/note_lint.py caption.md --genre caption
+```
+
+</details>
 
 ## Quick install
 
@@ -45,18 +122,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-1. Asks for the genre, sender, audience, channel and the facts with their sources.
-2. Checks each figure and holds anything not yet true.
-3. Picks a shape: founder note, short announcement, internal nudge or repost caption.
-4. Drafts in the sender's voice with the right credit line.
-5. Lints the draft (`scripts/note_lint.py`) for sales links, overclaim words, banned punctuation and length.
-6. **Weekly leader programme.** Three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources before the posting kit.
-7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/communications-manager-agent.md`, detects what
-   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-The script uses only the Python standard library. It drafts and never sends. Run the tests with `python3 tests/run_all.py`.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -65,26 +132,6 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
-
-## When to use it
-
-The skill loads when a request looks like one of these:
-
-- "We hit our first 1,000 customers. Draft a note from the founder to investors."
-- "Write a short announcement email for partners about the milestone."
-- "Nudge the team to read the new strategy update."
-- "Give our CEO a caption to repost the launch news."
-- "Make this milestone note warmer. It reads like a sales email."
-
-## Example prompts
-
-```text
-Our platform processed its 10,000th order this week. Draft a warm note from our founder to investors and partners, with no sales pitch.
-
-Write a two-line nudge asking the team to read the new hiring plan.
-
-Set up a weekly thought-leadership programme for our founder: pillars, a pick sheet and the week check.
-```
 
 ## How it works
 
@@ -107,13 +154,43 @@ From `SKILL.md`, word for word:
 - Write in the sender's voice in full sentences. No headline fragments.
 - Claims about law, regulation or money results are drafts for a human reviewer.
 
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
+
+## When to use it
+
+The skill loads when a request looks like one of these:
+
+- "We hit our first 1,000 customers. Draft a note from the founder to investors."
+- "Write a short announcement email for partners about the milestone."
+- "Nudge the team to read the new strategy update."
+- "Give our CEO a caption to repost the launch news."
+- "Make this milestone note warmer. It reads like a sales email."
+
+## Example prompts
+
+```text
+Our platform processed its 10,000th order this week. Draft a warm note from our founder to investors and partners, with no sales pitch.
+
+Write a two-line nudge asking the team to read the new hiring plan.
+
+Set up a weekly thought-leadership programme for our founder: pillars, a pick sheet and the week check.
+```
+
+</details>
+
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+
 ## Use it with
 
 Communications Manager Agent is one folder in the open Agent Skills format (`skills/communications-manager-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install communications-manager-agent@xtarvrse-skills` or copy `skills/communications-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install communications-manager-agent@bhaweshtibrewal` or copy `skills/communications-manager-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/communications-manager-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -136,15 +213,20 @@ mkdir -p ~/.agents/skills && cp -R communications-manager-agent/skills/communica
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Communications Manager Agent?
 
-Communications Manager Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.
+Communications Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.
 
 ### Is Communications Manager Agent a Claude skill?
 
-Yes. Communications Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Communications Manager Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Communications Manager Agent work with ChatGPT and Gemini?
 
@@ -166,13 +248,18 @@ Run `npx skills add bhaweshtibrewal/communications-manager-agent`. The other rou
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install communications-manager-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install communications-manager-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -204,6 +291,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -217,7 +309,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -234,6 +326,8 @@ pip install skills-ref && agentskills validate skills/communications-manager-age
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -253,4 +347,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Communications Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

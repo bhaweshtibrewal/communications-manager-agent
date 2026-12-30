@@ -1,13 +1,13 @@
 ---
 name: communications-manager-agent
 description: >-
-  Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Founder notes tell a story and thank people without selling, nudges say the topic and why it matters and every figure is true at send time. Also runs a leader's weekly thought-leadership programme: three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources. Use for a founder note, a milestone announcement, a team nudge, a repost caption or a founder's weekly posting plan.
+  Use when a message has to sound like the person sending it: a founder note to investors about a milestone, a short announcement email to partners, a nudge that gets the team to read something, a caption for the CEO to repost the launch news or a warmer version of a note that reads like a sales email. Also plans a leader's weekly thought-leadership posts with a pick sheet, a calendar and a week check. Checks every figure against its source and gives credit to the team that did the work. Includes a linter for sales phrases, overclaims and length. Not for investor updates with financials (use investor-relations-agent) or campaigns and offers (use product-marketing-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/communications-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Communications Manager Agent
@@ -157,8 +157,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `communications-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/communications-manager-agent and opens a pull request that adds the
-  text to `skills/communications-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/communications-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
