@@ -134,27 +134,27 @@
 <line x1="1042.2" y1="303.0" x2="1171.1" y2="227.9" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="976.0" y1="131.2" x2="950.7" y2="99.4" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="976.0" y1="131.2" x2="1042.2" y2="303.0" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="897.0" cy="317.1" r="20" fill="url(#halo)"/>
+<circle cx="897.0" cy="317.1" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="897.0" cy="317.1" r="4.2" fill="#9A6A14"/>
-<circle cx="897.0" cy="317.1" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="736.0" cy="71.7" r="20" fill="url(#halo)"/>
+<circle cx="897.0" cy="317.1" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="736.0" cy="71.7" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="736.0" cy="71.7" r="4.2" fill="#9A6A14"/>
-<circle cx="736.0" cy="71.7" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="950.7" cy="99.4" r="20" fill="url(#halo)"/>
+<circle cx="736.0" cy="71.7" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="950.7" cy="99.4" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="950.7" cy="99.4" r="4.2" fill="#9A6A14"/>
-<circle cx="950.7" cy="99.4" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="730.1" cy="193.2" r="20" fill="url(#halo)"/>
+<circle cx="950.7" cy="99.4" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="730.1" cy="193.2" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="730.1" cy="193.2" r="4.2" fill="#9A6A14"/>
-<circle cx="730.1" cy="193.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="1171.1" cy="227.9" r="20" fill="url(#halo)"/>
+<circle cx="730.1" cy="193.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="1171.1" cy="227.9" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1171.1" cy="227.9" r="4.2" fill="#9A6A14"/>
-<circle cx="1171.1" cy="227.9" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="1042.2" cy="303.0" r="20" fill="url(#halo)"/>
+<circle cx="1171.1" cy="227.9" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="1042.2" cy="303.0" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1042.2" cy="303.0" r="4.2" fill="#9A6A14"/>
-<circle cx="1042.2" cy="303.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="976.0" cy="131.2" r="20" fill="url(#halo)"/>
+<circle cx="1042.2" cy="303.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="976.0" cy="131.2" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="976.0" cy="131.2" r="4.2" fill="#9A6A14"/>
-<circle cx="976.0" cy="131.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
+<circle cx="976.0" cy="131.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
 <circle cx="960.8" cy="132.4" r="0.8" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="985.1" cy="7.7" r="1.0" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="631.7" cy="363.9" r="0.8" fill="#7A766E" fill-opacity=".5"/>
@@ -218,9 +218,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="305" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="431" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#9A6A14"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  MARKETING</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  MARKETING</text>
 <text x="53" y="170" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="47" font-weight="700" letter-spacing="-1.4" fill="#0E0E11">Communications Manager Agent</text>
 <text x="56" y="214" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Writes milestone announcements, founder notes, internal rally</text>
 <text x="56" y="244" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">messages and repost captions in the sender's voice</text>
