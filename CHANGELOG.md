@@ -2,6 +2,13 @@
 
 All notable changes to Communications Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `references/hard-messages.md`: price rise, outage, missed target, layoff, co-founder leaving and shutdown, each with a harmful and a ready version, who hears first, a 24-hour send order and points for a professional, with sources.
+- `note_lint.py --genre hard --about ...` flags words that hide the news and lists the parts the reader needs that are not in the text. The good-news genres now also flag press release openings. An empty or unreadable draft stops with a message.
+- `SKILL.md` is shorter. It drafts first from one old email and asks at most three questions after. Setup is optional.
+- The worked example opens with a price rise worked to the end.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

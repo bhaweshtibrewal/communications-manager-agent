@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,29 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Communications Manager Agent** is a free, open-source AI agent skill. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>The six notes you cannot take back</h3>
+
+A price rise, an outage, a missed target, a layoff, a co-founder who leaves, a shutdown. Each comes with a harmful version, a
+version ready to change, who has to hear it first and what to do in the 24 hours before the send. The linter reads the
+draft for words that hide the news and for the parts the reader needs. Captured from this repo (`examples/hard/`, invented):
+
+```text
+$ python3 note_lint.py hard/price-before.md --genre hard --about price
+half an apology       any inconvenience
+dressed as good news  excited
+dressed as good news  reflect the value
+news comes late       the first 45 words do not say it
+not in the text       a way to answer you
+not in the text       the old and the new price
+not in the text       the date it starts
+not in the text       how to leave or stay
+exclamation           remove it
+length                32 words, expected 60 to 350
+32 words, 10 flag(s)
+$ python3 note_lint.py hard/price-after.md --genre hard --about price
+134 words, 0 flag(s)
+```
 
 <h3>Every figure has a source</h3>
 
@@ -75,7 +98,7 @@ It checks the whole week together for openers and phrases used twice.
 5. Lints the draft (`scripts/note_lint.py`) for sales links, overclaim words, banned punctuation and length.
 6. **Weekly leader programme.** Three or four pillars, a pick sheet the leader chooses from, a standing calendar and a week check for lengths, banned words, repeated openers and sources before the posting kit.
 7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/communications-manager-agent.md`, detects what
-   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+   it can and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 The script uses only the Python standard library. It drafts and never sends. Run the tests with `python3 tests/run_all.py`.
 
@@ -129,13 +152,13 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
 `.crew/communications-manager-agent.md` (this role's answers). If they are missing it detects what it can from your
-project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
+project, asks at most 3 short questions with a default for each and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
 
 ## How it works
 
-1. The skill is one folder: `skills/communications-manager-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/communications-manager-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
 4. The skill is Markdown plus one standard-library Python script (`note_lint.py`) that runs only when you call it. No account.
@@ -144,15 +167,13 @@ secret (only the name of an environment variable) and never overwrites a line yo
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- A founder note is not outreach. No booking links, no demo offers, no sales call to action. It closes on thanks and what comes next.
-- Never overstate. Say what happened, credit who did it and do not imply results the customer or the company did not get.
-- Confirm every figure at send time. A milestone drafted early is held until the number is true.
-- An internal nudge says the topic and why to care. It does not summarise the whole update.
-- Write in the sender's voice in full sentences. No headline fragments.
-- Claims about law, regulation or money results are drafts for a human reviewer.
+- Never invent facts, numbers or quotes. A missing figure stays `[?]`.
+- Bad news comes in the first two sentences, with the figure and the date.
+- Anyone who would be hurt to read it in public hears it from the founder first.
+- A founder note is not outreach. No booking links, no demo offers, no sales call to action.
+- Say what happened and who did it. Do not imply a result the customer or the company did not get.
+- A milestone drafted early is held until the number is true.
+- Law, contracts, staff and money: general information. Name the point and say a professional checks it before the send.
 
 </details>
 
