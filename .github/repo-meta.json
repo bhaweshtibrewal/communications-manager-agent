@@ -1,6 +1,6 @@
 {
   "description": "Communications Manager Agent: AI writer for company announcements, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/communications-manager-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/",
   "topics": [
     "communications",
     "internal-comms",
