@@ -19,7 +19,7 @@
 
 **Communications Manager Agent** is a free, open-source AI agent skill. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+> **See all 114 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
 
 ## Quick install
 
@@ -253,4 +253,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Communications Manager Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+> **See all 114 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
