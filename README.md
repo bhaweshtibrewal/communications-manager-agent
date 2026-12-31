@@ -19,32 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Communications Manager Agent** is a free, open-source AI agent skill. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Communications Manager Agent** is a free, open-source AI agent skill. It helps with hard notes such as a price rise or a shutdown and flags words that hide the news. It also writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>The six notes you cannot take back</h3>
-
-A price rise, an outage, a missed target, a layoff, a co-founder who leaves, a shutdown. Each comes with a harmful version, a
-version ready to change, who has to hear it first and what to do in the 24 hours before the send. The linter reads the
-draft for words that hide the news and for the parts the reader needs. Captured from this repo (`examples/hard/`, invented):
-
-```text
-$ python3 note_lint.py hard/price-before.md --genre hard --about price
-half an apology       any inconvenience
-dressed as good news  excited
-dressed as good news  reflect the value
-news comes late       the first 45 words do not say it
-not in the text       a way to answer you
-not in the text       the old and the new price
-not in the text       the date it starts
-not in the text       how to leave or stay
-exclamation           remove it
-length                32 words, expected 60 to 350
-32 words, 10 flag(s)
-$ python3 note_lint.py hard/price-after.md --genre hard --about price
-134 words, 0 flag(s)
-```
 
 <h3>Every figure has a source</h3>
 
@@ -90,6 +67,29 @@ It checks the whole week together for openers and phrases used twice.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### The six notes you cannot take back
+
+A price rise, an outage, a missed target, a layoff, a co-founder who leaves, a shutdown. Each comes with a harmful version, a
+version ready to change, who has to hear it first and what to do in the 24 hours before the send. The linter reads the
+draft for words that hide the news and for the parts the reader needs. Captured from this repo (`examples/hard/`, invented):
+
+```text
+$ python3 note_lint.py hard/price-before.md --genre hard --about price
+half an apology       any inconvenience
+dressed as good news  excited
+dressed as good news  reflect the value
+news comes late       the first 45 words do not say it
+not in the text       a way to answer you
+not in the text       the old and the new price
+not in the text       the date it starts
+not in the text       how to leave or stay
+exclamation           remove it
+length                32 words, expected 60 to 350
+32 words, 10 flag(s)
+$ python3 note_lint.py hard/price-after.md --genre hard --about price
+134 words, 0 flag(s)
+```
 
 1. Asks for the genre, sender, audience, channel and the facts with their sources.
 2. Checks each figure and holds anything not yet true.
@@ -243,7 +243,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Communications Manager Agent?
 
-Communications Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.
+Communications Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It helps with hard notes such as a price rise or a shutdown and flags words that hide the news. It also writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice.
 
 ### Is Communications Manager Agent a Claude skill?
 
