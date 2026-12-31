@@ -1,6 +1,6 @@
 # Communications Manager Agent
 
-> Communications Manager Agent: AI writer for company announcements, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. Free under Apache-2.0.
+> Communications Manager Agent: AI writer for company announcements, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. A price rise, an outage, a layoff: the note that says the news and sounds like you. Checks every figure against its source. Includes a linter for sales phrases, overclaims, words that hide bad news and parts that are missing. Free under Apache-2.0.
 
 Communications Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/communications-manager-agent. Apache-2.0. See NOTICE.
