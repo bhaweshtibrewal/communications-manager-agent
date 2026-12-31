@@ -2,6 +2,12 @@
 
 All notable changes to Communications Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Communications Manager: say hard news well, in your own voice". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New `references/hard-messages.md`: price rise, outage, missed target, layoff, co-founder leaving and shutdown, each with a harmful and a ready version, who hears first, a 24-hour send order and points for a professional, with sources.
