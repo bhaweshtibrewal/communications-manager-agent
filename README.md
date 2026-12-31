@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Communications Manager Agent: Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Communications Manager Agent: A price rise, an outage, a layoff: the note that says the news and sounds like you. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Communications Manager Agent: AI writer for company announcements
 
-<h3>Milestone notes that sound like you and thank people instead of selling to them.</h3>
+<h3>A price rise, an outage, a layoff: the note that says the news and sounds like you.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of note_lint.py: six flags on a note that sells, then none on the note that tells the story." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of note_lint.py on invented notes: ten flags on a price rise that hides the news, then none on the one that says it." width="100%"></picture></p>
 
 </div>
 
@@ -23,43 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>The right people hear it first</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The right people hear it first: quoted from the worked example" width="470">
+
+Six hard notes come with who is told first and what to do in the 24 hours before.
+
+<br clear="all">
+
+<h3>Good news without the sales pitch</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Good news without the sales pitch: a captured run" width="470">
+
+A milestone note thanks people. Words that sell are flagged.
+
+<br clear="all">
+
 <h3>Every figure has a source</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every figure has a source: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Every figure has a source: quoted from the worked example" width="470">
 
 A claim nobody can back up is cut before the note goes out.
-
-<br clear="all">
-
-<h3>Says what the milestone does not mean</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Says what the milestone does not mean: quoted from the worked example" width="470">
-
-It writes down what a number could wrongly suggest, so the note never implies it.
-
-<br clear="all">
-
-<h3>A nudge stays short</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A nudge stays short: a captured run" width="470">
-
-A team nudge is the topic and why it matters. Anything longer is flagged with the word count.
-
-<br clear="all">
-
-<h3>No overclaim in the caption</h3>
-
-<img align="right" src="assets/row-4.svg" alt="No overclaim in the caption: a captured run" width="470">
-
-It names the word that promises too much, so the leader does not have to walk it back.
-
-<br clear="all">
-
-<h3>A week of posts that do not repeat</h3>
-
-<img align="right" src="assets/row-5.svg" alt="A week of posts that do not repeat: quoted from the worked example" width="470">
-
-It checks the whole week together for openers and phrases used twice.
 
 <br clear="all">
 
@@ -113,10 +97,9 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/communications-manager-agent
 cd communications-manager-agent/examples
+python3 ../skills/communications-manager-agent/scripts/note_lint.py hard/price-before.md --genre hard --about price
+python3 ../skills/communications-manager-agent/scripts/note_lint.py hard/price-after.md --genre hard --about price
 python3 ../skills/communications-manager-agent/scripts/note_lint.py before/note.md --genre founder
-python3 ../skills/communications-manager-agent/scripts/note_lint.py after/note.md --genre founder
-python3 ../skills/communications-manager-agent/scripts/note_lint.py nudge.md --genre nudge
-python3 ../skills/communications-manager-agent/scripts/note_lint.py caption.md --genre caption
 ```
 
 </details>
