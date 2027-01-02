@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/bhaweshtibrewal/communications-manager-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.1"
-date-released: 2027-01-01
+version: "0.5.2"
+date-released: 2027-01-02
 keywords:
   - "AI writer for company announcements"
   - "AI internal and founder communications writer"
@@ -22,9 +22,4 @@ keywords:
   - "company update"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"

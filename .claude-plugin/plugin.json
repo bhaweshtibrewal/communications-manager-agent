@@ -1,7 +1,7 @@
 {
   "name": "communications-manager-agent",
   "description": "Use when a message has to sound like the person sending it: a founder note to investors about a milestone, a short announcement email to partners, a nudge that gets the team to read something, a caption for the CEO to repost the launch news or a warmer version of a note that reads like a sales email. Also for the hard ones: a price rise, an outage apology, a missed target, a layoff, a co-founder who leaves or a shutdown, each with ready wording, who hears first and a 24-hour send order. Also plans a leader's weekly thought-leadership posts. Checks every figure against its source. Includes a linter for sales phrases, overclaims, words that hide bad news and parts that are missing. Not for investor updates with financials (use investor-relations-agent) or campaigns and offers (use product-marketing-manager-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
