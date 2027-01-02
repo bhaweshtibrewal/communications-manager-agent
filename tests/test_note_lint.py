@@ -138,3 +138,76 @@ def test_bad_input_stops_with_a_message():
 
 def test_press_release_opening_is_flagged():
     assert "press release" in kinds(L.lint("Thrilled to announce a huge milestone. " + NUDGE, "nudge")[0])
+
+
+# Found by running the script on ordinary notes, 2 Jan 2027.
+
+def test_a_phrase_over_a_line_end_or_with_a_curly_apostrophe_is_flagged():
+    flags, _ = L.lint(NUDGE + " Please book a\ncall. It is the world" + chr(0x2019) + "s first and we are excited\nto announce it.", "nudge", hi=90)
+    assert ("sales phrase", "book a call") in flags and ("overclaim", "world's first") in flags
+    assert ("press release", "excited to announce") in flags, flags
+
+
+def test_a_phrase_inside_another_word_is_not_flagged():
+    assert L.lint(NUDGE + " The changes impact now and later.", "nudge")[0] == []
+    flags = L.lint("Our awesome users asked.", "hard", about="outage")[0]
+    assert ("hides the size", "some users") not in flags
+    assert ("hides the size", "some users") in L.lint("It hit some users.", "hard", about="outage")[0]
+
+
+def test_booking_links_and_links_that_only_look_like_one():
+    for url in ("https://facebook.com/acme", "https://a.example/team/handbook", "https://a.example/democracy", "https://a.example/ebook.pdf"):
+        assert L.lint(NUDGE + " " + url, "nudge")[0] == [], url
+    for url in ("https://calendly.com/mira", "calendly.com/mira/30min", "www.calendly.com/mira", "https://a.example/book-a-call", "https://a.example/BookMe",
+                "https://youcanbook.me/x", "https://a.example/requestdemo", "https://demo.example", "https://a.example/schedule?x=1", "https://meetings.example/m"):
+        assert ("booking link", url) in L.lint(NUDGE + " " + url, "nudge")[0], url
+
+
+def test_min_zero_is_used():
+    assert L.lint("Ten words are not here.", "founder", lo=0)[0] == []
+    assert kinds(L.lint("Ten words are not here.", "founder", lo=0, hi=0)[0]) == ["length"]
+
+
+def test_words_with_an_accent_or_a_curly_apostrophe_count_once():
+    for text in ("caf\u00e9 \u00fcber na\u00efve", "don\u2019t can\u2019t we\u2019re", "don't can't we're"):
+        assert L.lint(text, "nudge")[1] == 3, text
+
+
+def part(text, about, name):
+    return ("not in the text", name) in L.lint(text, "hard", about=about)[0]
+
+
+def test_five_marketing_jobs_are_not_a_date():
+    for text in ("We cut 5 marketing jobs.", "We cut 12 junior jobs.", "We made 3 decisions.", "We cut 4 separate teams."):
+        assert part(text, "layoff", "the last day"), text
+    for text in ("until 31 March", "until 5 Dec.", "until Mar. 5", "until Sept 5", "until 1st of June", "until May 5, 2027", "until 2027-03-01"):
+        assert not part(text, "layoff", "the last day"), text
+
+
+def test_do_not_reply_is_not_a_way_to_answer():
+    for text in ("Please do not reply to this email.", "You can't reply here.", "You can" + chr(0x2019) + "t reply.", "Sent from a no-reply address."):
+        assert part(text, "price", "a way to answer you"), text
+    for text in ("I read every reply.", "Reply here.", "Do not wait, reply today."):
+        assert not part(text, "price", "a way to answer you"), text
+
+
+def test_one_price_written_two_ways_is_one_price():
+    assert part("It costs $25.00. You pay $25 from 1 March.", "price", "the old and the new price")
+    assert not part("It goes from $25.00 to $25.50.", "price", "the old and the new price")
+
+
+def test_news_in_the_first_sentence_is_seen_in_its_usual_words():
+    for about, text in (("price", "We raise our prices on 1 March."), ("layoff", "We are laying off 12 people."), ("layoff", "I have to let two people go."),
+                        ("layoff", "This is a note about layoffs."), ("leaving", "Jonas is stepping down."), ("leaving", "Jonas will leave on 3 March."),
+                        ("missed", "We will miss our target.")):
+        assert "news comes late" not in kinds(L.lint(text, "hard", about=about)[0]), text
+    for about, text in (("price", "We are adjusting our pricing and plans."), ("layoff", "Let us go over the year."), ("leaving", "Jonas is moving on.")):
+        assert "news comes late" in kinds(L.lint(text, "hard", about=about)[0]), text
+
+
+def test_a_long_run_of_digits_or_empty_lines_is_read_in_seconds():
+    import time
+    begin = time.monotonic()
+    for piece in ("1,", "\n", "https://", "1 of "):
+        L.lint(piece * 8000 + "x", "hard", about="price")
+    assert time.monotonic() - begin < 10

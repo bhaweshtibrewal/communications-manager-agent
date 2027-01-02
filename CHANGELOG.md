@@ -2,6 +2,21 @@
 
 All notable changes to Communications Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `note_lint.py` did not see a phrase that runs over a line end, such as "book a" and "call" on the next line. It also missed
+  "world's first" with the curly apostrophe that Word writes.
+- Fixed: a link without `https://` such as `calendly.com/you` was not flagged as a booking link. Links to facebook.com and to a
+  handbook were flagged by mistake.
+- Fixed: "impact now" was flagged as "act now" and "awesome users" as "some users".
+- Fixed: in a hard note "5 marketing jobs" counted as a date, "do not reply" counted as a way to answer and "$25" beside "$25.00" counted
+  as the old and the new price. So a note with a missing part looked complete.
+- Fixed: "we raise our prices", "we are laying off", "let two people go", "is stepping down" and "will leave" were reported as news that
+  comes late, although they stood in the first sentence.
+- Fixed: `--min 0` was ignored.
+- Fixed: a word with an accent or a curly apostrophe was counted as two or more words.
+- Fixed: a text with very long rows of digits, links or empty lines took minutes.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

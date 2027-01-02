@@ -33,40 +33,52 @@ HARD = [
                               "quarter of learning", "bullish", "reflect the value", "incredible"]),
     ("promise you may break", ["never happen again", "no more cuts", "no further cuts", "no more layoffs"]),
 ]
-MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
-DATE = re.compile(r"\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?" + MONTH + r"|" + MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?"
+MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?"
+         r"|nov(?:ember)?|dec(?:ember)?)")
+DATE = re.compile(r"\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?" + MONTH + r"|" + MONTH + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?"
                   r"|\d{4}-\d{2}-\d{2}|\d{1,2}[/.]\d{1,2}[/.]\d{2,4})\b", re.I)
 SIGNS = "[$" + "".join(chr(c) for c in (0x20AC, 0xA3, 0x20B9, 0xA5)) + "]"
 CODES = r"(?:usd|eur|gbp|inr|aud|cad|dollars|euros|pounds|rupees)"
 AMOUNT = r"(\d[\d,]*(?:\.\d+)?)"
-MONEY = re.compile(r"(?:" + SIGNS + r"|\b" + CODES + r"|\brs\.?)\s?" + AMOUNT + r"|" + AMOUNT + r"\s?(?:" + SIGNS
+MONEY = re.compile(r"(?:" + SIGNS + r"|\b" + CODES + r"|\brs\.?)\s?" + AMOUNT + r"|(?<!\d)(?<!\d,)" + AMOUNT + r"\s?(?:" + SIGNS
                    + r"|" + CODES + r"\b)", re.I)
 CLOCK = re.compile(r"\b(?:[01]?\d|2[0-3]):[0-5]\d\b|\b(?:1[0-2]|[1-9])\s?(?:am|pm)\b", re.I)
-COUNT = re.compile(r"\b\d[\d,]*\s+(?:of\s+(?:our\s+|the\s+)?\d|(?:[a-z]+\s)?(?:customers|users|shops|people|accounts"
+COUNT = re.compile(r"\b(?<!\d,)\d[\d,]*\s+(?:of\s+(?:our\s+|the\s+)?\d|(?:[a-z]+\s)?(?:customers|users|shops|people|accounts"
                    r"|orders|bookings|clients|teams))", re.I)
 FIRST_PERSON = re.compile(r"\b(?:I|we|my|our)\b", re.I)
-ANSWER = re.compile(r"\b(?:reply|replies|call me|write to me|ask (?:me|either|us)|come (?:alone|to me)|i answer"
+ANSWER = re.compile(r"\b(?<!not )(?<!n't )(?<!never )(?<!no )(?<!no-)(?:reply|replies|call me|write to me|ask (?:me|either|us)|come (?:alone|to me)|i answer"
                     r"|at my desk|my number|introductions?)\b", re.I)
 WORD_FOR = {
-    "price": r"price|costs?|plan",
+    "price": r"prices?|costs?|plan",
     "outage": r"down|could not|failed|lost|outage|offline|nobody could",
-    "missed": r"missed|below|short of|against (?:a |the |our )?plan|the plan was|under (?:the |our )?plan",
-    "layoff": r"jobs?|laid off|redundan\w*",
-    "leaving": r"leav(?:es|ing)|last day|steps? down",
+    "missed": r"miss(?:ed)?|below|short of|against (?:a |the |our )?plan|the plan was|under (?:the |our )?plan",
+    "layoff": r"jobs?|laid off|lay(?:ing)? (?:\w+ ){0,4}off|layoffs?|let(?:ting)? (?!(?:me|us|it) )(?:\w+ ){1,4}go|redundan\w*",
+    "leaving": r"leav(?:es?|ing)|last day|step(?:s|ping)? down",
     "shutdown": r"clos(?:e|es|ing)|shut(?:s|ting)? down",
 }
 LEAD_WORDS = 45
 
 
 def _values(rx, text):
-    return {next(g for g in m.groups() if g).replace(",", "").rstrip(".") for m in rx.finditer(text)}
+    """The amounts in the text as numbers, so that $25 and $25.00 are one price."""
+    return {float(next(g for g in m.groups() if g).replace(",", "")) for m in rx.finditer(text)}
+
+
+def plain(text):
+    """Small letters, straight apostrophes and one space between words, so that a phrase is found over a line end."""
+    return " ".join(text.lower().replace(chr(0x2019), "'").split())
+
+
+def said(phrase, low):
+    """The phrase stands in the text and does not start inside another word."""
+    return re.search(r"(?<!\w)" + re.escape(phrase), low)
 
 
 def hard_flags(text, about):
     """Words that hide the news, then the parts this kind of note must carry."""
-    low = " ".join(text.lower().replace(chr(0x2019), "'").split())
-    flags = [(kind, p) for kind, phrases in HARD for p in phrases if p in low]
-    body = re.sub(r"^\s*subject:.*$", "", text, flags=re.I | re.M)
+    low = plain(text)
+    flags = [(kind, p) for kind, phrases in HARD for p in phrases if said(p, low)]
+    body = re.sub(r"^[^\S\n]*subject:.*$", "", text, flags=re.I | re.M)
     lead = " ".join(body.split()[:LEAD_WORDS])
     if not re.search(r"\b(?:" + WORD_FOR[about] + r")\b", lead, re.I):
         flags.append(("news comes late", f"the first {LEAD_WORDS} words do not say it"))
@@ -76,7 +88,7 @@ def hard_flags(text, about):
     def has(words):
         return re.search(r"\b(?:" + words + r")\b", low)
 
-    need = [("a way to answer you", ANSWER.search(text)),
+    need = [("a way to answer you", ANSWER.search(low)),
             ("I or we as the one who did it", FIRST_PERSON.search(body))]
     if about == "price":
         need += [("the old and the new price", len(money) >= 2), ("the date it starts", dates),
@@ -101,27 +113,30 @@ def hard_flags(text, about):
     return flags + [("not in the text", part) for part, there in need if not there]
 
 
-BOOKING_LINK = re.compile(r"https?://\S*(calendly|book|schedule|meeting|demo)\S*", re.I)
+LINK = re.compile(r"(?:https?://|\b(?:www\.)?calendly\.com/)\S*", re.I)
+# Not facebook.com, a handbook or a page about democracy.
+BOOKING = re.compile(r"calendly|youcanbook|(?<![a-z])book|schedule|meeting|demo(?!cra|gra|li|nstr)", re.I)
 
 
 def lint(text, genre, allow=(), lo=None, hi=None, about=None):
     flags = []
-    low = text.lower()
-    for m in BOOKING_LINK.finditer(text):
-        flags.append(("booking link", m.group(0)))
-    flags += [("sales phrase", p) for p in SALES if p in low]
+    low = plain(text)
+    for m in LINK.finditer(text):
+        if BOOKING.search(m.group(0)):
+            flags.append(("booking link", m.group(0)))
+    flags += [("sales phrase", p) for p in SALES if said(p, low)]
     if genre == "hard":
         flags += hard_flags(text, about)
     else:
-        flags += [("press release", p) for p in HYPE if p in low]
+        flags += [("press release", p) for p in HYPE if said(p, low)]
     flags += [("overclaim", p) for p in OVERCLAIM if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low)]
     if "dash" not in allow and re.search("[" + chr(0x2014) + chr(0x2013) + "]", text):
         flags.append(("long dash", "use a full stop or a comma"))
     if "exclamation" not in allow and "!" in text:
         flags.append(("exclamation", "remove it"))
-    words = len(re.findall(r"[A-Za-z0-9']+", text))
+    words = len(re.findall(r"(?:[^\W_]|')+", low))
     dlo, dhi = RANGES[genre]
-    lo, hi = lo or dlo, hi or dhi
+    lo, hi = dlo if lo is None else lo, dhi if hi is None else hi
     if words < lo or words > hi:
         flags.append(("length", f"{words} words, expected {lo} to {hi}"))
     return flags, words
